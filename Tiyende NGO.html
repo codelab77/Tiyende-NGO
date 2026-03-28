@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiyende — Communication for Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #15A97A;
+    --accent-light: #E6F7F1;
+    --accent-dark: #0D7A58;
+    --text-primary: #1A2233;
+    --text-secondary: #5A6478;
+    --text-muted: #8F9BB3;
+    --bg: #F7F8FA;
+    --bg-white: #FFFFFF;
+    --bg-dark: #111827;
+    --border: #E4E8F0;
+    --shadow-sm: 0 2px 8px rgba(26,34,51,0.06);
+    --shadow-md: 0 8px 24px rgba(26,34,51,0.08);
+    --shadow-xl: 0 20px 60px rgba(26,34,51,0.12);
+    --shadow-2xl: 0 32px 80px rgba(26,34,51,0.16);
+    --radius: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,248,250,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo-mark svg { display: block; }
+
+  .nav-logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-cta {
+    background: var(--text-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-cta:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(21,169,122,0.3);
+  }
+
+  .nav-cta:active { transform: scale(0.98); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 7rem 0 5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    top: -100px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(21,169,122,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { grid-column: 1 / 8; align-self: center; }
+  .hero-visual { grid-column: 8 / 13; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 8px 32px rgba(21,169,122,0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(21,169,122,0.4);
+  }
+
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    background: var(--bg-white);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-secondary:active { transform: scale(0.98); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .stat-card:first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--text-primary);
+  }
+
+  .stat-card:first-child .stat-num { color: var(--accent); }
+  .stat-card:first-child .stat-label { color: rgba(255,255,255,0.6); }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(21,169,122,0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── LOGOS / TRUST ── */
+  .trust {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .trust-label {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  .trust-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-logo {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 6rem 0;
+  }
+
+  .section-header { grid-column: 1 / 7; margin-bottom: 1rem; }
+  .section-header-right { grid-column: 8 / 13; align-self: end; padding-bottom: 0.5rem; }
+
+  .section-tag {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .services-grid { grid-column: 1 / -1; }
+
+  .services-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .service-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .service-card.featured {
+    background: var(--text-primary);
+    border-color: transparent;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .service-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.featured .service-num { color: rgba(255,255,255,0.4); }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius);
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.featured .service-icon { background: rgba(21,169,122,0.2); }
+
+  .service-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .service-card.featured h3 { color: #fff; }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-card.featured p { color: rgba(255,255,255,0.6); }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1.25rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .service-card.featured .service-link { color: #5DCAA5; }
+  .service-link:hover { gap: 10px; }
+
+  /* ── APPROACH ── */
+  .approach {
+    padding: 6rem 0;
+    background: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .approach::before {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(21,169,122,0.12) 0%, transparent 70%);
+  }
+
+  .approach .section-tag { color: #5DCAA5; }
+  .approach .section-title { color: #fff; }
+  .approach .section-body { color: rgba(255,255,255,0.55); }
+
+  .approach-steps {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .approach-step {
+    padding: 2rem 1.75rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+    border-radius: var(--radius);
+  }
+
+  .approach-step:last-child { border-right: none; }
+
+  .approach-step:hover { background: rgba(255,255,255,0.04); }
+
+  .step-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  .step-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .approach-step h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .approach-step p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── IMPACT ── */
+  .impact {
+    padding: 6rem 0;
+  }
+
+  .impact-feature {
+    grid-column: 1 / 6;
+    background: var(--accent);
+    border-radius: var(--radius-xl);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 400px;
+    box-shadow: 0 24px 64px rgba(21,169,122,0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .impact-feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 32px 80px rgba(21,169,122,0.4);
+  }
+
+  .impact-feature .big-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    color: #fff;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  .impact-feature p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  .impact-right {
+    grid-column: 6 / 13;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .impact-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.5rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .impact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .impact-card-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--text-primary);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .impact-card-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .impact-card-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── FOCUS AREAS ── */
+  .focus {
+    padding: 6rem 0;
+    background: var(--bg-white);
+  }
+
+  .focus-items {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 3.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .focus-item {
+    background: var(--bg-white);
+    padding: 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .focus-item:hover { background: var(--bg); }
+
+  .focus-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .focus-item h4 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .focus-item p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 6rem 0;
+  }
+
+  .cta-box {
+    grid-column: 1 / -1;
+    background: var(--text-primary);
+    border-radius: var(--radius-xl);
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    box-shadow: var(--shadow-2xl);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(21,169,122,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .cta-box h2 em { color: var(--accent); font-style: italic; }
+
+  .cta-box p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    min-width: 200px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .btn-white:active { transform: scale(0.98); }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 0 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .footer-logo-mark {
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text-primary);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text-primary); }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge { animation: fadeUp 0.5s ease both; }
+  .hero h1 { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero-lead { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.5s 0.4s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-content { grid-column: 1 / -1; }
+    .hero-visual { grid-column: 1 / -1; }
+    .section-header { grid-column: 1 / -1; }
+    .section-header-right { grid-column: 1 / -1; }
+    .services-cards { grid-template-columns: 1fr; }
+    .approach-steps { grid-template-columns: 1fr 1fr; }
+    .approach-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .impact-feature { grid-column: 1 / -1; min-height: auto; }
+    .impact-right { grid-column: 1 / -1; grid-template-rows: auto; }
+    .focus-items { grid-template-columns: 1fr; }
+    .cta-box { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .nav-links { display: none; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .stat-card:first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M5 14 L10 6 L15 14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="16" r="1.5" fill="#fff" opacity="0.7"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">Tiyende</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#focus">Focus Areas</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Partner with us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="container">
+    <div class="grid-12">
+      <div class="hero-content">
+        <div class="hero-badge">Balaka, Malawi · Est. 2026</div>
+        <h1>Moving communities<br><em>forward together</em></h1>
+        <p class="hero-lead">Tiyende designs evidence-based social behaviour change communication that drives lasting transformation in communities across Southern Malawi.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn-primary">Explore our work</a>
+          <a href="#approach" class="btn-secondary">Our approach</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#15A97A" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="9" cy="7" r="4" stroke="#15A97A" stroke-width="2"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#15A97A" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-num">778K</div>
+              <div class="stat-label">People reached through campaigns</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">73%</div>
+            <div class="stat-label">Average behaviour change rate across programs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">240+</div>
+            <div class="stat-label">Community partners in Southern Malawi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="container">
+    <p class="trust-label">Supported by</p>
+    <div class="trust-logos">
+      <span class="trust-logo">UNICEF</span>
+      <span class="trust-logo">USAID</span>
+      <span class="trust-logo">WHO</span>
+      <span class="trust-logo">Gates Foundation</span>
+      <span class="trust-logo">EU Development</span>
+      <span class="trust-logo">FCDO</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="grid-12">
+      <div class="section-header">
+        <span class="section-tag">What we do</span>
+        <h2 class="section-title">Communication That Moves People</h2>
+      </div>
+      <div class="section-header-right">
+        <p class="section-body">We combine behavioural science, storytelling, and grassroots community engagement to shift social norms around health, education, and civic life.</p>
+      </div>
+      <div class="services-grid">
+        <div class="services-cards">
+          <div class="service-card featured">
+            <div class="service-num">01</div>
+            <div class="service-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#15A97A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#15A97A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Behaviour Change Strategy.</h3>
+            <p>Evidence-Based frameworks that identify barriers and design targeted interventions to shift attitudes, social norms, and practices at community level.</p>
+            <a href="#" class="service-link">Learn more →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-num">02</div>
+            <div class="service-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#15A97A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Content & Campaign Design.</h3>
+            <p>Culturally resonant messaging across radio, mobile, community theatre, and digital channels for maximum community reach.</p>
+            <a href="#" class="service-link">Learn more →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-num">03</div>
+            <div class="service-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="#15A97A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Monitoring & Evaluation.</h3>
+            <p>Real-time data collection and behavioural outcome measurement to prove impact and continuously refine program effectiveness.</p>
+            <a href="#" class="service-link">Learn more →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="container">
+    <div class="grid-12">
+      <div class="section-header">
+        <span class="section-tag">Our approach</span>
+        <h2 class="section-title">Four stages.<br>One transformation.</h2>
+      </div>
+      <div class="approach-steps">
+        <div class="approach-step">
+          <div class="step-number">01</div>
+          <span class="step-tag">Diagnose</span>
+          <h4>Understand the context.</h4>
+          <p>Formative research to map beliefs, barriers, social norms, and trusted voices within target communities in Balaka District.</p>
+        </div>
+        <div class="approach-step">
+          <div class="step-number">02</div>
+          <span class="step-tag">Design</span>
+          <h4>Build the strategy.</h4>
+          <p>Co-create messages and channels with communities. Prototype, test, and iterate before full program deployment.</p>
+        </div>
+        <div class="approach-step">
+          <div class="step-number">03</div>
+          <span class="step-tag">Deploy</span>
+          <h4>Deliver at scale.</h4>
+          <p>Multi-channel campaigns with trained community change agents driving grassroots adoption across the district.</p>
+        </div>
+        <div class="approach-step">
+          <div class="step-number">04</div>
+          <span class="step-tag">Sustain</span>
+          <h4>Embed & measure.</h4>
+          <p>Ongoing monitoring, local capacity building, and adaptive management to ensure lasting behaviour change.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="container">
+    <div class="grid-12">
+      <div class="section-header">
+        <span class="section-tag">Our impact</span>
+        <h2 class="section-title">Results that speak for themselves</h2>
+      </div>
+      <div class="impact-feature">
+        <div class="big-num">2.4M</div>
+        <p>People whose lives have been touched by Tiyende's communication programmes across Southern Malawi.</p>
+      </div>
+      <div class="impact-right">
+        <div class="impact-card">
+          <div class="impact-card-num">73%</div>
+          <div class="impact-card-info">
+            <h4>Average Behaviour Change Rate.</h4>
+            <p>Measured across all active campaigns through independent evaluation partners.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-card-num">140+</div>
+          <div class="impact-card-info">
+            <h4>Community Partners.</h4>
+            <p>Local organisations, chiefs, and faith leaders who co-deliver our programmes on the ground.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS AREAS -->
+<section class="focus" id="focus">
+  <div class="container">
+    <div class="grid-12">
+      <div class="section-header" style="grid-column: 1/-1;">
+        <span class="section-tag">Focus areas</span>
+        <h2 class="section-title">Where we work</h2>
+      </div>
+      <div class="focus-items">
+        <div class="focus-item">
+          <div class="focus-dot"></div>
+          <div>
+            <h4>Health & Nutrition.</h4>
+            <p>Maternal Health, immunisation uptake, Malaria prevention, and Nutrition Behaviour in households across Balaka.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-dot"></div>
+          <div>
+            <h4>Education & Literacy.</h4>
+            <p>School enrolment, girls' education, and adult literacy campaigns that tackle the social barriers to learning.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-dot"></div>
+          <div>
+            <h4>WASH</h4>
+            <p>Water, Sanitation, and Hygiene Behaviour Change — Handwashing, Open Defecation free communities, and clean water practices.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-dot"></div>
+          <div>
+            <h4>Governance & Civic Participation.</h4>
+            <p>Accountability, Community rights Awareness, and Civic Engagement to strengthen local democratic processes.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-dot"></div>
+          <div>
+            <h4>Agriculture & Food Security.</h4>
+            <p>Promoting climate-smart farming practices and dietary diversity to improve food security in rural Balaka.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-dot"></div>
+          <div>
+            <h4>Gender Equality.</h4>
+            <p>Shifting harmful gender norms, preventing gender-based violence(GBV), and promoting women's economic empowerment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="grid-12">
+      <div class="cta-box">
+        <div>
+          <h2>Ready to drive change<br>with <em>Tiyende?</em></h2>
+          <p>Whether you're an NGO, Government Agency, Bilateral Donor, or Foundation — Let's design a programme that delivers measurable behaviour change in Southern Malawi.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="mailto:davembewe6@tiyende.org" class="btn-white">Start a conversation</a>
+          <a href="#" class="btn-ghost">Download our brochure</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a class="footer-logo" href="#">
+        <div class="footer-logo-mark">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M5 14 L10 6 L15 14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="16" r="1.5" fill="#fff" opacity="0.7"/>
+          </svg>
+        </div>
+        <span class="footer-logo-text">Tiyende</span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Impact</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <p class="footer-copy">Balaka, Malawi · © 2026 Tiyende</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
